@@ -1,26 +1,103 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
-}
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Đồng bộ giao diện Tối (Dark Mode) cho toàn bộ các tab */
+  html.dark {
+    color-scheme: dark;
+  }
+
+  html.dark .bg-white {
+    background-color: #0f172a;
+  }
+
+  html.dark .bg-white\/95 {
+    background-color: rgba(15, 23, 42, 0.95);
+  }
+
+  html.dark .bg-slate-50,
+  html.dark .bg-slate-50\/50,
+  html.dark .bg-slate-50\/80 {
+    background-color: #162033;
+  }
+
+  html.dark .bg-slate-100 {
+    background-color: #1e293b;
+  }
+
+  html.dark .bg-slate-200 {
+    background-color: #334155;
+  }
+
+  html.dark .border-slate-200,
+  html.dark .border-slate-200\/80,
+  html.dark .border-slate-100 {
+    border-color: #263349;
+  }
+
+  html.dark .text-slate-900 {
+    color: #f8fafc;
+  }
+
+  html.dark .text-slate-800 {
+    color: #f1f5f9;
+  }
+
+  html.dark .text-slate-700 {
+    color: #e2e8f0;
+  }
+
+  html.dark .text-slate-600 {
+    color: #cbd5e1;
+  }
+
+  html.dark .text-slate-500,
+  html.dark .text-slate-400 {
+    color: #94a3b8;
+  }
+
+  /* Tinh chỉnh các nhãn màu pastel dịu mắt trên nền tối */
+  html.dark .bg-indigo-50 {
+    background-color: rgba(99, 102, 241, 0.16);
+  }
+  html.dark .text-indigo-700,
+  html.dark .text-indigo-600 {
+    color: #a5b4fc;
+  }
+
+  html.dark .bg-emerald-50 {
+    background-color: rgba(16, 185, 129, 0.16);
+  }
+  html.dark .text-emerald-700,
+  html.dark .text-emerald-600 {
+    color: #6ee7b7;
+  }
+
+  html.dark .bg-amber-50 {
+    background-color: rgba(245, 158, 11, 0.14);
+  }
+  html.dark .border-amber-200 {
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  html.dark .text-amber-800,
+  html.dark .text-amber-700,
+  html.dark .text-amber-600 {
+    color: #fcd34d;
+  }
+
+  html.dark .bg-rose-50 {
+    background-color: rgba(244, 63, 94, 0.16);
+  }
+  html.dark .text-rose-600,
+  html.dark .text-rose-700 {
+    color: #fda4af;
+  }
 }
